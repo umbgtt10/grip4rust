@@ -42,6 +42,8 @@ Stage 2 is nine gates, run in this order:
 |---|---|
 | Technology-free core | does `core/` still touch no technology |
 | `cargo stern4rust` | do the house coding rules hold |
+| `cargo grout4rust` | do the house design rules hold |
+| `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo grip4rust` | does this tool still score itself above its floor |
@@ -66,7 +68,8 @@ stern4rust runs **second** because its corrections are renames, file moves and
 directory splits: a layout it is about to reject is a layout the others would
 have measured for nothing. Its findings are also the cheapest to act on.
 
-All thirty-nine of its rules (cargo-stern4rust 0.24.0) are enforced on every
+All the house rules -- cargo-stern4rust 0.29.0's, cargo-grout4rust 0.2.0's and
+cargo-shuck4rust 0.2.0's -- are enforced on every
 member -- `grip4rust-core`, `cargo-grip4rust`, `validation` and `xtask` -- with
 nothing skipped, selected, excluded or unconfigured, and no baseline.
 `docs/header.txt` holds the three-line header every `.rs` file carries and
@@ -140,6 +143,8 @@ streamed output says which.
 `cargo install just`
 `cargo install cargo-llvm-cov`
 `cargo install cargo-stern4rust`
+`cargo install cargo-grout4rust`
+`cargo install cargo-shuck4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
 `cargo install cargo-twin4rust`
