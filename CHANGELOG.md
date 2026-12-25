@@ -32,6 +32,11 @@ asks. Breaking for a dependent of `grip4rust-core`; no score moves.
   `traits::scores::Scores`.
 
 ### Changed (development)
+- Stage 2 runs on serge4rust 0.3.6 and gates cargo-mudball4rust, right after
+  cargo-shear and before dry4rust: every import between a crate's files and
+  every dependency between the workspace's crates follows the folder tree as
+  one DAG, against `mudball4rust-baseline.json`, which holds no offence, only
+  the figures. CI installs cargo-mudball4rust.
 - `just sync` and `cargo xtask sync` are gone: stage 1 no longer starts with
   `cargo update`. `just ripe` plans each compatible move and the round applies
   it under both stages; a blind sync inside them moved more than the upgrade

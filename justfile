@@ -32,8 +32,8 @@ stage1:
     cargo clippy --workspace --all-targets -- -D warnings
     cargo test --workspace
 
-# Technology-free core, house rules, unused dependencies, duplication, grip
-# self-analysis, CRAP, mirrored tests, file risk and the dependencies'
+# Technology-free core, house rules, unused dependencies, the dependency DAG,
+# duplication, grip self-analysis, CRAP, mirrored tests, file risk and the dependencies'
 # advisories, licences and sources, run in that order. The self-analysis gate is
 # grip4rust's alone: the tool is built from this checkout (cli/) and pointed at
 # core/, so a change that costs the codebase testability is caught by the very
