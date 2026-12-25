@@ -76,6 +76,8 @@ order: **technology-free core** (`core/` names only `libm`, `quote` and `syn`,
 is `no_std`, and reaches no file system, process,
 environment or stdout), `cargo stern4rust` (house coding rules, all of them, on
 every workspace member), `cargo shear` (every declared dependency used),
+`cargo octopus4rust` (no struct holding injected collaborators writes two of
+them on one path in too many methods, or tangles them too much),
 `cargo mudball4rust` (every import between files and every dependency between
 crates follows the folder tree as one DAG, against `mudball4rust-baseline.json`),
 `cargo dry4rust` (no duplication beyond `dry4rust-baseline.json`, over
@@ -102,6 +104,7 @@ Everything the two stages need, none of which ships with cargo:
 | `cargo-stern4rust` | `cargo install cargo-stern4rust` | stage 2 |
 | `cargo-grout4rust` | `cargo install cargo-grout4rust` | stage 2 |
 | `cargo-shuck4rust` | `cargo install cargo-shuck4rust` | stage 2 |
+| `cargo-octopus4rust` | `cargo install cargo-octopus4rust` | stage 2 |
 | `cargo-mudball4rust` | `cargo install cargo-mudball4rust` | stage 2 |
 | `cargo-dry4rust` | `cargo install cargo-dry4rust` | stage 2 |
 | `cargo-crap4rust` | `cargo install cargo-crap4rust` | stage 2 |
