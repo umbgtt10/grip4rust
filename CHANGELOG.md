@@ -37,6 +37,11 @@ asks. Breaking for a dependent of `grip4rust-core`; no score moves.
   every dependency between the workspace's crates follows the folder tree as
   one DAG, against `mudball4rust-baseline.json`, which holds no offence, only
   the figures. CI installs cargo-mudball4rust.
+- Stage 2 runs on serge4rust 0.3.7 and gates cargo-octopus4rust, right after
+  cargo-shear and before mudball4rust: no struct holding injected
+  collaborators writes two of them on one path in too many methods, or
+  tangles them too much. No struct reaches a threshold, so there is no
+  baseline. CI installs cargo-octopus4rust.
 - `just sync` and `cargo xtask sync` are gone: stage 1 no longer starts with
   `cargo update`. `just ripe` plans each compatible move and the round applies
   it under both stages; a blind sync inside them moved more than the upgrade
