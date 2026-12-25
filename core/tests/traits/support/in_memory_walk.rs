@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::not_read::NotRead;
+use crate::traits::support::not_read::NotRead;
 use grip::analysis::source_file::SourceFile;
 use grip::analysis::walk_failure::WalkFailure;
 use grip::traits::walk::Walk;

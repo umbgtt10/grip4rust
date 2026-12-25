@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use grip::reporting::offender::Offender;
 use grip::reporting::offenders_renderer::OffendersRenderer;
+use grip::traits::offender::Offender;
 
 #[test]
 fn render_with_empty_offenders_returns_empty() {

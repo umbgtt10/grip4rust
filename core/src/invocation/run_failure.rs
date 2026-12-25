@@ -7,7 +7,7 @@ use core::error;
 use core::fmt;
 
 use crate::analysis::walk_failure::WalkFailure;
-use crate::reporting::render_failure::RenderFailure;
+use crate::traits::render_failure::RenderFailure;
 
 // Why a run produced no outcome, one variant per way it can fail. A failure the
 // run only passes on says itself and keeps its own cause.

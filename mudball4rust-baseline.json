@@ -1,0 +1,26 @@
+{
+  "figures": [
+    {
+      "nccd": 5.105467624859843,
+      "scope": "grip4rust-core"
+    },
+    {
+      "nccd": 2.4086823570773945,
+      "scope": "cargo-grip4rust"
+    },
+    {
+      "nccd": 1.4402151591821777,
+      "scope": "validation"
+    },
+    {
+      "nccd": 2.3541978563554826,
+      "scope": "xtask"
+    },
+    {
+      "nccd": 23.694684630550768,
+      "scope": "workspace"
+    }
+  ],
+  "findings": [],
+  "version": 1
+}

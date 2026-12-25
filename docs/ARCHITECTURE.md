@@ -23,7 +23,7 @@ cli/src/main.rs -> EntryPoint::run(args) -- strips the repeated cargo subcommand
                 path beneath the root, its text
              b. StructRegistry::build(&files) -- project-wide, struct-only
                 pass: which types are transitively plain data?
-             c. MethodPurityRegistry::build(&files, &registry) -- second
+             c. MethodPurityRegistryBuilder::new().build(&files, &registry) -- second
                 project-wide pass, over every inherent impl this time:
                 which (type, method) accessors are provably pure?
              d. Collector::collect(source, path, &registry, &method_purity)
@@ -62,10 +62,12 @@ are `Box<dyn Trait>` fields rather than generic parameters.
 | `Scorer` | `DefaultScorer` (core) | Turn `ItemCounts` into ratios and a `grip_score`; aggregate per-file counts into per-module and overall stats. |
 | `ReportRenderer` | `TextReportRenderer` (core) / `JsonReportRenderer` (cli) | Render a `GripReport` as human-readable text or JSON. |
 
-The traits live in the technology-free `core/` (`grip4rust-core`, `no_std`);
+The traits live in the technology-free `core/` (`grip4rust-core`, `no_std`),
+in `core/src/traits/`, beside the records they speak: `GripReport` and
+`RenderFailure`, `ModuleStats`, `OverallStats`, `Offender` and `Scores`;
 the adapters that touch the disk, serde and stdout live in `cli/`
 (`cargo-grip4rust`). Core's own tests use in-memory fakes from
-`core/tests/support/`.
+`core/tests/traits/support/`.
 
 Every fixture tree under `fixture/` exercises `App::new()`
 with a mix of real and fake implementations of these three traits — that's
@@ -89,7 +91,10 @@ is it a live collaborator call in disguise? `.clone()` is trusted whenever
 `StructRegistry` can prove the field's type is plain data; the other five
 methods are trusted only when `MethodPurityRegistry` can prove that
 *specific method's own body* is clean — proving a type's fields are plain
-data does not prove its methods are pure. Both registries are built once
+data does not prove its methods are pure. `MethodPurityRegistryBuilder`
+builds the method registry, running `HiddenDepFinder` with no nested trust;
+the finder reads the registry it builds, so the two sit apart and import one
+way. Both registries are built once
 in `App::collect_files` and threaded into every `Collector`/
 `HiddenDepFinder` through their constructors — see
 `docs/ADRs/ADR-TwoPassProjectWideRegistries.md` for the scope boundaries

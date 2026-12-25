@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use grip::reporting::grip_report::GripReport;
-use grip::reporting::render_failure::RenderFailure;
+use grip::traits::grip_report::GripReport;
+use grip::traits::render_failure::RenderFailure;
 use grip::traits::report_renderer::ReportRenderer;
 use grip_cli::system::json_report_renderer::JsonReportRenderer;
 use std::cell::RefCell;

@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::reporting::overall_stats::OverallStats;
+use crate::traits::overall_stats::OverallStats;
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec;

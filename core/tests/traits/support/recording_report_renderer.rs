@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::not_read::NotRead;
-use grip::reporting::grip_report::GripReport;
-use grip::reporting::render_failure::RenderFailure;
+use crate::traits::support::not_read::NotRead;
+use grip::traits::grip_report::GripReport;
+use grip::traits::render_failure::RenderFailure;
 use grip::traits::report_renderer::ReportRenderer;
 use std::cell::RefCell;
 use std::rc::Rc;

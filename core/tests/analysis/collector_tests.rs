@@ -4,6 +4,7 @@
 
 use grip::analysis::collector::Collector;
 use grip::analysis::method_purity_registry::MethodPurityRegistry;
+use grip::analysis::method_purity_registry_builder::MethodPurityRegistryBuilder;
 use grip::analysis::source_file::SourceFile;
 use grip::analysis::struct_registry::StructRegistry;
 use grip::detection::contribution_schedule::ContributionSchedule;
@@ -681,7 +682,7 @@ impl Service {
         ..Default::default()
     }];
     let struct_registry = StructRegistry::build(&files);
-    let method_purity = MethodPurityRegistry::build(&files, &struct_registry);
+    let method_purity = MethodPurityRegistryBuilder::new().build(&files, &struct_registry);
 
     // Act
     let (_counts, fns) = Collector::collect(source, "lib.rs", &struct_registry, &method_purity);
@@ -720,7 +721,7 @@ impl Bootstrapped {
         ..Default::default()
     }];
     let struct_registry = StructRegistry::build(&files);
-    let method_purity = MethodPurityRegistry::build(&files, &struct_registry);
+    let method_purity = MethodPurityRegistryBuilder::new().build(&files, &struct_registry);
 
     // Act
     let (_counts, fns) = Collector::collect(source, "lib.rs", &struct_registry, &method_purity);
@@ -762,7 +763,7 @@ impl Bootstrapped {
         ..Default::default()
     }];
     let struct_registry = StructRegistry::build(&files);
-    let method_purity = MethodPurityRegistry::build(&files, &struct_registry);
+    let method_purity = MethodPurityRegistryBuilder::new().build(&files, &struct_registry);
 
     // Act
     let (_counts, fns) = Collector::collect(source, "lib.rs", &struct_registry, &method_purity);

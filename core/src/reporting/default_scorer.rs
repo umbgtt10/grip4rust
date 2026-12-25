@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT
 
 use crate::analysis::item_counts::ItemCounts;
-use crate::reporting::module_stats::ModuleStats;
-use crate::reporting::scores::Scores;
+use crate::traits::module_stats::ModuleStats;
 use crate::traits::scorer::Scorer;
+use crate::traits::scores::Scores;
 use alloc::collections::BTreeMap;
 use alloc::string::String;
 use alloc::vec::Vec;

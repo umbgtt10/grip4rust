@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT
 
 use crate::analysis::function_info::FunctionInfo;
-use crate::reporting::module_stats::ModuleStats;
-use crate::reporting::offender::Offender;
-use crate::reporting::overall_stats::OverallStats;
+use crate::traits::module_stats::ModuleStats;
+use crate::traits::offender::Offender;
+use crate::traits::overall_stats::OverallStats;
 use alloc::string::String;
 use alloc::vec::Vec;
 

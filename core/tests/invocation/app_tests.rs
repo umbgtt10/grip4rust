@@ -2,13 +2,13 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_walk::InMemoryWalk;
-use crate::support::recording_report_renderer::RecordingReportRenderer;
+use crate::traits::support::in_memory_walk::InMemoryWalk;
+use crate::traits::support::recording_report_renderer::RecordingReportRenderer;
 use grip::invocation::app::App;
 use grip::invocation::config::Config;
 use grip::invocation::run_outcome::RunOutcome;
 use grip::reporting::default_scorer::DefaultScorer;
-use grip::reporting::grip_report::GripReport;
+use grip::traits::grip_report::GripReport;
 use std::cell::RefCell;
 use std::rc::Rc;
 

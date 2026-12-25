@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 use crate::analysis::function_info::FunctionInfo;
+use crate::analysis::hidden_dep_finder::HiddenDepFinder;
 use crate::analysis::inline_module::InlineModule;
 use crate::analysis::item_classifier::ItemClassifier;
 use crate::analysis::item_counts::ItemCounts;
@@ -10,7 +11,6 @@ use crate::analysis::method_purity_registry::MethodPurityRegistry;
 use crate::analysis::struct_registry::StructRegistry;
 use crate::analysis::visibility_level::VisibilityLevel;
 use crate::detection::contribution_schedule::ContributionSchedule;
-use crate::detection::hidden_dep_finder::HiddenDepFinder;
 use alloc::collections::BTreeMap;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;

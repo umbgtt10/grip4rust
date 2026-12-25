@@ -9,7 +9,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (library paths)
+The library's modules follow its folders as one DAG, as cargo-mudball4rust
+asks. Breaking for a dependent of `grip4rust-core`; no score moves.
+- `MethodPurityRegistry::build(files, struct_registry)` is
+  `MethodPurityRegistryBuilder::new().build(files, struct_registry)`, in
+  `analysis::method_purity_registry_builder`: the builder runs
+  `HiddenDepFinder` over each method, and the finder reads the registry, so
+  the registry no longer builds itself. `MethodPurityRegistry` keeps
+  `is_known_pure_method` and gains `new(pure_methods)`, which the builder
+  calls. The builder's tests are the registry's former build tests, moved.
+- `detection::hidden_dep_finder::HiddenDepFinder` moves to
+  `analysis::hidden_dep_finder::HiddenDepFinder`, beside the struct and
+  method-purity registries it reads.
+- The records the seams speak move into `traits/`, beside `Scorer` and
+  `ReportRenderer`: `reporting::grip_report::GripReport` ->
+  `traits::grip_report::GripReport`, `reporting::render_failure::RenderFailure`
+  -> `traits::render_failure::RenderFailure`, `reporting::module_stats::ModuleStats`
+  -> `traits::module_stats::ModuleStats`, `reporting::overall_stats::OverallStats`
+  -> `traits::overall_stats::OverallStats`, `reporting::offender::Offender` ->
+  `traits::offender::Offender`, `reporting::scores::Scores` ->
+  `traits::scores::Scores`.
+
 ### Changed (development)
+- Stage 2 runs on serge4rust 0.3.6 and gates cargo-mudball4rust, right after
+  cargo-shear and before dry4rust: every import between a crate's files and
+  every dependency between the workspace's crates follows the folder tree as
+  one DAG, against `mudball4rust-baseline.json`, which holds no offence, only
+  the figures. CI installs cargo-mudball4rust.
 - `just sync` and `cargo xtask sync` are gone: stage 1 no longer starts with
   `cargo update`. `just ripe` plans each compatible move and the round applies
   it under both stages; a blind sync inside them moved more than the upgrade

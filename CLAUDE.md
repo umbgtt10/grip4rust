@@ -36,7 +36,7 @@ Stage 1 is formatting, clippy and tests -- cargo built-ins only, so it works on
 a fresh checkout with none of the house tools installed. It moves no lock file:
 `just ripe` plans each compatible move, and the round applies it under both
 stages, where a `cargo update` would move more than the upgrade being checked.
-Stage 2 is nine gates, run in this order:
+Stage 2 is these gates, run in this order:
 
 | gate | asks |
 |---|---|
@@ -45,6 +45,7 @@ Stage 2 is nine gates, run in this order:
 | `cargo grout4rust` | do the house design rules hold |
 | `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
+| `cargo mudball4rust` | does every dependency, between files and between crates, follow the folder tree as one DAG, and has no crate grown more entangled |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo grip4rust` | does this tool still score itself above its floor |
 | `cargo crap4rust` | is any function complex and untested |
@@ -89,7 +90,23 @@ only to switch on a feature, used only by generated code -- goes in
 its reason in the same table's `reasons`; there are none today. Pinned at
 1.14.0, as CI installs it.
 
-dry4rust runs **fourth**, for the reason stern4rust runs early: removing a
+mudball4rust runs **after cargo-shear**, whose corrections drop dependencies
+it reads, and before dry4rust, for stern4rust's reason: its corrections are
+files moved between folders and dependencies dropped. It reads every member and
+holds each import between a crate's files, and each dependency between the
+workspace's crates -- dev-dependencies included -- to one DAG that follows the
+folder tree: a subfolder never imports its parent folder's own files, and no
+folder's entries depend on each other in a loop. It ranks each crate and the
+workspace by NCCD, each file counted as its functions, and fails on an offence
+or a figure beyond `mudball4rust-baseline.json`. The repository reached zero
+offences when the gate arrived (2026-12-25): `HiddenDepFinder` moved into
+`analysis/` beside the registries it reads, `MethodPurityRegistry`'s build
+into `MethodPurityRegistryBuilder`, and the records each seam speaks into
+`core/src/traits/` beside it. The baseline holds no offence, only the figures.
+Re-record it only to record figures lower, with the owner's permission:
+`cargo mudball4rust --write-baseline`.
+
+dry4rust runs **after mudball4rust**, for the reason stern4rust runs early: removing a
 duplicate moves code between files, which changes what every gate behind it
 measures -- the grip score included. It runs once from the workspace root over
 both published crates' sources, `core/src` and `cli/src`, so a copy from one
@@ -145,6 +162,7 @@ streamed output says which.
 `cargo install cargo-stern4rust`
 `cargo install cargo-grout4rust`
 `cargo install cargo-shuck4rust`
+`cargo install cargo-mudball4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
 `cargo install cargo-twin4rust`
@@ -184,7 +202,7 @@ nature, and the other gates still cover it.
 
 Stage 2 is driven by `cargo xtask stage2` -- a real crate under `xtask/`, gated
 like any other code, rather than a script. The gates come from serge4rust, the
-house's gate library, taken from crates.io as `serge4rust = "0.3.3"`: every gate
+house's gate library, taken from crates.io as `serge4rust = "0.3.6"`: every gate
 but one, the stage that runs them, the `CommandRunner` they are constructed
 against, their failures, crap4rust's report and the commit scoring, so the
 argument lists and the failure messages are covered by serge4rust's own tests.
@@ -251,7 +269,7 @@ workspace's version.
 
 Core declares a trait for every piece of technology it needs and never touches
 one itself, so mutation testing it needs nothing but its own tests. A new need
-is a trait in `core/src/traits/`, an in-memory fake in `core/tests/support/`
+is a trait in `core/src/traits/`, an in-memory fake in `core/tests/traits/support/`
 and an adapter in `cli/src/system/`, composed in `EntryPoint`. Core works on
 its own records -- a `SourceFile` holds a path as text, and core replaces `\`
 with `/` on every platform, as the tool always has -- fails with typed errors
