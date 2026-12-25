@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: MIT
 
 use grip::analysis::function_info::FunctionInfo;
-use grip::reporting::grip_report::GripReport;
-use grip::reporting::module_stats::ModuleStats;
-use grip::reporting::offender::Offender;
-use grip::reporting::overall_stats::OverallStats;
 use grip::reporting::text_report_renderer::TextReportRenderer;
+use grip::traits::grip_report::GripReport;
+use grip::traits::module_stats::ModuleStats;
+use grip::traits::offender::Offender;
+use grip::traits::overall_stats::OverallStats;
 use grip::traits::report_renderer::ReportRenderer;
 
 fn dummy_modules() -> Vec<ModuleStats> {

@@ -67,7 +67,7 @@ every step.
 
 Two published crates, `grip4rust-core` first, sharing one version. A new
 technology need is a trait in `core/src/traits/`, an in-memory fake in
-`core/tests/support/` and an adapter in `cli/src/system/`, composed in
+`core/tests/traits/support/` and an adapter in `cli/src/system/`, composed in
 `EntryPoint`. The core's errors are typed; `EntryPoint` prints them as it
 always did. `validation` runs the fixture scenarios on both crates and is not
 mutated.

@@ -7,8 +7,8 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::analysis::item_counts::ItemCounts;
-use crate::reporting::module_stats::ModuleStats;
-use crate::reporting::scores::Scores;
+use crate::traits::module_stats::ModuleStats;
+use crate::traits::scores::Scores;
 
 pub trait Scorer {
     fn score_counts(&self, counts: &ItemCounts) -> Scores;

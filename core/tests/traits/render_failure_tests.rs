@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::not_read::NotRead;
-use grip::reporting::render_failure::RenderFailure;
+use crate::traits::support::not_read::NotRead;
+use grip::traits::render_failure::RenderFailure;
 use std::error::Error;
 
 #[test]

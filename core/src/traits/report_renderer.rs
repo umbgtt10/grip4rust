@@ -4,8 +4,8 @@
 
 use alloc::string::String;
 
-use crate::reporting::grip_report::GripReport;
-use crate::reporting::render_failure::RenderFailure;
+use crate::traits::grip_report::GripReport;
+use crate::traits::render_failure::RenderFailure;
 
 pub trait ReportRenderer {
     fn render(&self, report: &GripReport) -> Result<String, RenderFailure>;

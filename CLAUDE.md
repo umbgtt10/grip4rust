@@ -251,7 +251,7 @@ workspace's version.
 
 Core declares a trait for every piece of technology it needs and never touches
 one itself, so mutation testing it needs nothing but its own tests. A new need
-is a trait in `core/src/traits/`, an in-memory fake in `core/tests/support/`
+is a trait in `core/src/traits/`, an in-memory fake in `core/tests/traits/support/`
 and an adapter in `cli/src/system/`, composed in `EntryPoint`. Core works on
 its own records -- a `SourceFile` holds a path as text, and core replaces `\`
 with `/` on every platform, as the tool always has -- fails with typed errors

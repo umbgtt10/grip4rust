@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use grip::reporting::grip_report::GripReport;
-use grip::reporting::overall_stats::OverallStats;
+use grip::traits::grip_report::GripReport;
+use grip::traits::overall_stats::OverallStats;
 use grip::traits::report_renderer::ReportRenderer;
 use std::cell::RefCell;
 use std::rc::Rc;

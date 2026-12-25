@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use grip::reporting::overall_stats::OverallStats;
 use grip::reporting::overall_summary_renderer::OverallSummaryRenderer;
+use grip::traits::overall_stats::OverallStats;
 
 fn stats() -> OverallStats {
     OverallStats {

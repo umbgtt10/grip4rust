@@ -2,12 +2,12 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::reporting::grip_report::GripReport;
-use crate::reporting::module_stats::ModuleStats;
 use crate::reporting::offenders_renderer::OffendersRenderer;
 use crate::reporting::overall_summary_renderer::OverallSummaryRenderer;
-use crate::reporting::render_failure::RenderFailure;
 use crate::reporting::verbose_functions_renderer::VerboseFunctionsRenderer;
+use crate::traits::grip_report::GripReport;
+use crate::traits::module_stats::ModuleStats;
+use crate::traits::render_failure::RenderFailure;
 use crate::traits::report_renderer::ReportRenderer;
 use alloc::format;
 use alloc::string::{String, ToString};

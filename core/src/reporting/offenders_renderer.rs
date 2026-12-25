@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::reporting::offender::Offender;
+use crate::traits::offender::Offender;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec;

@@ -5,14 +5,14 @@
 use crate::analysis::collector::Collector;
 use crate::analysis::function_info::FunctionInfo;
 use crate::analysis::item_counts::ItemCounts;
-use crate::analysis::method_purity_registry::MethodPurityRegistry;
+use crate::analysis::method_purity_registry_builder::MethodPurityRegistryBuilder;
 use crate::analysis::struct_registry::StructRegistry;
 use crate::invocation::config::Config;
 use crate::invocation::run_failure::RunFailure;
 use crate::invocation::run_outcome::RunOutcome;
-use crate::reporting::grip_report::GripReport;
-use crate::reporting::offender::Offender;
-use crate::reporting::overall_stats::OverallStats;
+use crate::traits::grip_report::GripReport;
+use crate::traits::offender::Offender;
+use crate::traits::overall_stats::OverallStats;
 use crate::traits::report_renderer::ReportRenderer;
 use crate::traits::scorer::Scorer;
 use crate::traits::walk::Walk;
@@ -59,7 +59,7 @@ impl App {
     fn collect_files(&self) -> Result<CollectedFiles, RunFailure> {
         let files = self.walker.rust_files()?;
         let registry = StructRegistry::build(&files);
-        let method_purity = MethodPurityRegistry::build(&files, &registry);
+        let method_purity = MethodPurityRegistryBuilder::new().build(&files, &registry);
         let mut indexed = Vec::with_capacity(files.len());
         let mut all_functions = Vec::new();
         for file in files {

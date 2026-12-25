@@ -2,10 +2,10 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::not_read::NotRead;
+use crate::traits::support::not_read::NotRead;
 use grip::analysis::walk_failure::WalkFailure;
 use grip::invocation::run_failure::RunFailure;
-use grip::reporting::render_failure::RenderFailure;
+use grip::traits::render_failure::RenderFailure;
 use std::error::Error;
 
 fn walk_failure() -> WalkFailure {

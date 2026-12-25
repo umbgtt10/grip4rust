@@ -4,6 +4,5 @@
 
 pub mod contribution_schedule;
 pub mod dep_weight_ladder;
-pub mod hidden_dep_finder;
 pub mod io_call_finder;
 pub mod unsafe_finder;

@@ -2,10 +2,11 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
+use grip::analysis::hidden_dep_finder::HiddenDepFinder;
 use grip::analysis::method_purity_registry::MethodPurityRegistry;
+use grip::analysis::method_purity_registry_builder::MethodPurityRegistryBuilder;
 use grip::analysis::source_file::SourceFile;
 use grip::analysis::struct_registry::StructRegistry;
-use grip::detection::hidden_dep_finder::HiddenDepFinder;
 use std::collections::BTreeMap;
 use syn::visit::Visit;
 use syn::{ItemFn, parse_str};
@@ -37,7 +38,7 @@ impl Fixture {
             })
             .collect();
         let struct_registry = StructRegistry::build(&files);
-        let method_purity = MethodPurityRegistry::build(&files, &struct_registry);
+        let method_purity = MethodPurityRegistryBuilder::new().build(&files, &struct_registry);
         Self {
             struct_registry,
             method_purity,

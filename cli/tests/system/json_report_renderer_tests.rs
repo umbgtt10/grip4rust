@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT
 
 use grip::analysis::function_info::FunctionInfo;
-use grip::reporting::grip_report::GripReport;
-use grip::reporting::module_stats::ModuleStats;
-use grip::reporting::offender::Offender;
-use grip::reporting::overall_stats::OverallStats;
+use grip::traits::grip_report::GripReport;
+use grip::traits::module_stats::ModuleStats;
+use grip::traits::offender::Offender;
+use grip::traits::overall_stats::OverallStats;
 use grip::traits::report_renderer::ReportRenderer;
 use grip_cli::system::json_report_renderer::JsonReportRenderer;
 use serde_json::Value;
